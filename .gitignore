@@ -37,3 +37,9 @@ secrets.json
 ## OS
 .DS_Store
 Thumbs.db
+
+## Local-only scratch / notes (per-developer, never committed)
+*.local
+*.local.*
+scratch/
+.notes/

@@ -26,6 +26,7 @@ I exposed EF Core to **Application** via a thin `IApplicationDbContext` (`DbSet<
 | Validation + logging pipeline behaviors | `Application/Common/Behaviors/` |
 | Swagger lock icon only on `[Authorize]` endpoints | `API/Configuration/SwaggerConfiguration.cs` |
 | Auto-migrate + role seed on startup (toggle: `Database:AutoMigrate`) | `API/Extensions/WebApplicationExtensions.cs` |
+| First-run demo data seed (toggle: `Database:SeedDemoData`) | `Infrastructure/Persistence/ApplicationDbContextDataSeeder.cs` |
 | Centralized route templates | `API/Routing/ApiRoutes.cs` |
 | Per-IP / per-user rate limiting (global 100/min, auth 5/min) | `API/Configuration/RateLimitingConfiguration.cs` |
 | Handler + behavior tests (xUnit, EF InMemory) | `tests/ElectroPi.TaskFlow.Application.Tests/` |
@@ -43,6 +44,14 @@ dotnet run --project src/ElectroPi.TaskFlow.API
 → <http://localhost:5080/swagger>
 
 The `InitialCreate` migration ships in the repo and is applied automatically on startup, along with `Admin` / `User` role seeding.
+
+On a fresh database the app also seeds a demo user with two projects and six tasks so the API is testable immediately:
+
+| Email | Password |
+|---|---|
+| `demo@electropi.test` | `Passw0rd!` |
+
+The seeder only runs when the demo user has no projects yet, so restarts are no-ops. Disable it with `Database:SeedDemoData=false`.
 
 ## Tests
 

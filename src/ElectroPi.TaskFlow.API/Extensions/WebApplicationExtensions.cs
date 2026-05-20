@@ -41,5 +41,11 @@ internal static class WebApplicationExtensions
         var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
         await db.Database.MigrateAsync();
         await ApplicationDbContextSeeder.SeedRolesAsync(scope.ServiceProvider);
+
+        var seedDemoData = configuration.GetValue("Database:SeedDemoData", defaultValue: true);
+        if (seedDemoData)
+        {
+            await ApplicationDbContextDataSeeder.SeedDemoDataAsync(scope.ServiceProvider);
+        }
     }
 }

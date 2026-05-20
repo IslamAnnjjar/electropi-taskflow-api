@@ -20,6 +20,7 @@ internal static class WebApplicationExtensions
 
         app.UseCors(ApiConstants.CorsPolicyName);
         app.UseAuthentication();
+        app.UseRateLimiter();
         app.UseAuthorization();
         app.MapControllers();
 

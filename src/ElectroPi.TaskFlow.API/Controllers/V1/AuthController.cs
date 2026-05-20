@@ -1,6 +1,8 @@
 using Asp.Versioning;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
+using ElectroPi.TaskFlow.API.Extensions;
 using ElectroPi.TaskFlow.API.Routing;
 using ElectroPi.TaskFlow.Application.Common.Wrappers;
 using ElectroPi.TaskFlow.Application.DTOs;
@@ -12,11 +14,13 @@ namespace ElectroPi.TaskFlow.API.Controllers.V1;
 [ApiVersion(ApiRoutes.V1.ApiVersion)]
 [Route(ApiRoutes.V1.Auth.Controller)]
 [AllowAnonymous]
+[EnableRateLimiting(ApiConstants.AuthRateLimitPolicy)]
 public sealed class AuthController : ApiControllerBase
 {
     [HttpPost(ApiRoutes.V1.Auth.Register)]
     [ProducesResponseType(typeof(ApiResponse<AuthResponse>), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status429TooManyRequests)]
     public async Task<ActionResult<ApiResponse<AuthResponse>>> Register(
         [FromBody] RegisterCommand command,
         CancellationToken cancellationToken)
@@ -31,6 +35,7 @@ public sealed class AuthController : ApiControllerBase
     [ProducesResponseType(typeof(ApiResponse<AuthResponse>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(ApiResponse<object>), StatusCodes.Status429TooManyRequests)]
     public async Task<ActionResult<ApiResponse<AuthResponse>>> Login(
         [FromBody] LoginQuery query,
         CancellationToken cancellationToken)

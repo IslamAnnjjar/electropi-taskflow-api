@@ -9,7 +9,8 @@ builder.Services
     .AddTaskFlowAuthentication(builder.Configuration, builder.Environment)
     .AddTaskFlowApiVersioning()
     .AddTaskFlowSwagger()
-    .AddTaskFlowCors(builder.Configuration, builder.Environment);
+    .AddTaskFlowCors(builder.Configuration, builder.Environment)
+    .AddTaskFlowRateLimiting(builder.Configuration);
 
 var app = builder.Build();
 

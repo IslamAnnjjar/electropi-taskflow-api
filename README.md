@@ -27,6 +27,7 @@ I exposed EF Core to **Application** via a thin `IApplicationDbContext` (`DbSet<
 | Swagger lock icon only on `[Authorize]` endpoints | `API/Configuration/SwaggerConfiguration.cs` |
 | Auto-migrate + role seed on startup (toggle: `Database:AutoMigrate`) | `API/Extensions/WebApplicationExtensions.cs` |
 | Centralized route templates | `API/Routing/ApiRoutes.cs` |
+| Per-IP / per-user rate limiting (global 100/min, auth 5/min) | `API/Configuration/RateLimitingConfiguration.cs` |
 | Handler + behavior tests (xUnit, EF InMemory) | `tests/ElectroPi.TaskFlow.Application.Tests/` |
 
 ## Quick start

@@ -29,6 +29,7 @@ I exposed EF Core to **Application** via a thin `IApplicationDbContext` (`DbSet<
 | Centralized route templates | `API/Routing/ApiRoutes.cs` |
 | Per-IP / per-user rate limiting (global 100/min, auth 5/min) | `API/Configuration/RateLimitingConfiguration.cs` |
 | Handler + behavior tests (xUnit, EF InMemory) | `tests/ElectroPi.TaskFlow.Application.Tests/` |
+| Postman collection with success/failure samples and auto-captured token + ids | `postman/` |
 
 ## Quick start
 
@@ -50,6 +51,10 @@ dotnet test
 ```
 
 12 tests covering login (200/401), project + task handlers, ownership branches (403/404), pagination metadata, and the validation pipeline behavior.
+
+## Postman
+
+Import `postman/ElectroPi.TaskFlow.postman_collection.json` plus either the **Localhost** (`:5080`) or **Docker** (`:8080`) environment file. The Login / Register requests auto-save the JWT into `accessToken`; Create Project / Create Task auto-save `projectId` / `taskId`. Each request ships with success and failure response samples (400, 401, 403, 404, 429 where applicable).
 
 ## What I would improve
 

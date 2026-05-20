@@ -1,0 +1,39 @@
+## .NET build outputs
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.userosscache
+*.sln.docstates
+*.binlog
+
+## VS / Rider / VSCode
+.vs/
+.vscode/
+.idea/
+
+## Test results
+[Tt]est[Rr]esult*/
+coverage*/
+*.coverage
+*.trx
+
+## Local config & secrets
+appsettings.Development.json
+appsettings.*.Local.json
+**/UserSecrets/
+secrets/
+*.pem
+*.pfx
+secrets.json
+.env
+.env.*
+!.env.example
+
+## OS
+.DS_Store
+Thumbs.db
